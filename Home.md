@@ -14,7 +14,6 @@ def scan_for_notifications():
         dbus_monitor_iface = dbus.Interface(monitor_bus.get_object('org.freedesktop.DBus', '/org/freedesktop/DBus'), dbus_interface='org.freedesktop.DBus.Monitoring')
         dbus_monitor_iface.BecomeMonitor(["interface='org.freedesktop.Notifications', member='Notify'"], 0)
     except dbus.exceptions.DBusException as e:
-        print("hi")
         print(e)
         return
     monitor_bus.add_message_filter(notifications)
