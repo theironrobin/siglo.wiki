@@ -1,7 +1,8 @@
 Welcome to the siglo wiki!
 
-Python to scan the dbus for SMS messages:
+Command-line scan the dbus for SMS messages:
 ```
+#!/usr/bin/env python3
 import gi.repository.GLib as glib
 
 import dbus
