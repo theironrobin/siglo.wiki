@@ -9,7 +9,7 @@ from dbus.mainloop.glib import DBusGMainLoop
 
 def scan_for_notifications():
     DBusGMainLoop(set_as_default=True)
-    monitor_bus = dbus.SessionBus()
+    monitor_bus = dbus.SessionBus(private=True)
     try:
         dbus_monitor_iface = dbus.Interface(monitor_bus.get_object('org.freedesktop.DBus', '/org/freedesktop/DBus'), dbus_interface='org.freedesktop.DBus.Monitoring')
         dbus_monitor_iface.BecomeMonitor(["interface='org.freedesktop.Notifications', member='Notify'"], 0)
